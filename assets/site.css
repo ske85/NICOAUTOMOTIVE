@@ -277,6 +277,12 @@ main.page{padding-top:18px}
 .lp-head .actions{margin-top:20px}
 section.zones{padding:44px 0;margin-top:44px}
 .legal-sec{padding:26px 0 0}
+.rq-page{margin-top:26px}
+.rq-models a{color:var(--white);text-decoration:none}
+.rq-models li:hover{border-color:var(--gold)}
+.steps{margin:0;padding-left:22px;color:#c9cbce;max-width:70ch}
+.steps li{margin:0 0 12px;padding-left:4px}
+.steps b{color:var(--white)}
 .legal-sec h2{font-size:22px!important;font-weight:600!important}
 .legal-sec a{color:var(--gold)}
 .lk-h{font-size:clamp(22px,3vw,30px)!important}

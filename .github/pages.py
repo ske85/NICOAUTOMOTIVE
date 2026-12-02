@@ -158,6 +158,7 @@ def links_block(cars):
       <p class="lk"><b>Per zona:</b> {z}</p>
       <p class="lk"><b>Per esigenza:</b> {n} · <a href="/il-salone/">Foto del salone</a></p>
       {f'<p class="lk"><b>Per marca:</b> {b}</p>' if b else ''}
+      <p class="lk"><b>Su richiesta:</b> {" · ".join(f'<a href="/{r[0]}/">{esc(r[2])}</a>' for r in REQUEST)}</p>
       <p class="lk"><b>Schede auto:</b> {a}</p>
     """
 
@@ -364,6 +365,107 @@ def legal_page(slug, cars):
     return out + foot(cars)
 
 
+# ---------- pagine "su richiesta" (marche e categorie che cerchiamo per il cliente) ----------
+REQUEST = [
+ ("bmw-usata-su-richiesta", "BMW", "BMW usata su richiesta", "BMW usata su richiesta, qualsiasi modello | Nico Automotive",
+  lambda c: c["make"] == "BMW",
+  ["Serie 1", "Serie 2 Coupé", "Serie 2 Active Tourer", "Serie 2 Gran Coupé", "Serie 3 berlina", "Serie 3 Touring", "Serie 4 Coupé", "Serie 4 Cabrio", "Serie 4 Gran Coupé", "Serie 5", "X1", "X2", "X3", "X4", "X5", "X6", "i4", "iX1", "iX3", "modelli M"],
+  ["Cerchi una BMW precisa, con il motore, l'allestimento e i chilometri che vuoi tu? La troviamo noi. Che sia una Serie 1 per la città, una Serie 3 Touring per la famiglia, una Serie 4 Gran Coupé o un SUV della gamma X, cerchiamo l'auto giusta tra i canali dei professionisti, in Italia e all'estero.",
+   "Prima di proporti un'auto ne verifichiamo storia, chilometraggio e stato generale. Te la consegniamo controllata, con garanzia di 12 mesi, e ci occupiamo noi del passaggio di proprietà."],
+  "BMW"),
+ ("mercedes-usata-su-richiesta", "Mercedes", "Mercedes usata su richiesta", "Mercedes usata su richiesta, qualsiasi modello | Nico Automotive",
+  lambda c: c["make"].startswith("Mercedes"),
+  ["Classe A", "Classe B", "CLA", "CLA Shooting Brake", "Classe C berlina", "Classe C Station Wagon", "Classe E", "GLA", "GLB", "GLC", "GLC Coupé", "GLE", "Classe V", "Vito", "EQA", "EQB", "modelli AMG"],
+  ["Vuoi una Mercedes-Benz usata ma non la trovi con le caratteristiche giuste? Dicci modello, anno, chilometri e budget: la cerchiamo noi. Dalla Classe A alla Classe C, dai SUV GLA e GLC fino alla Classe V per la famiglia o il lavoro.",
+   "Ogni auto che ti proponiamo viene controllata prima della consegna e ha la garanzia di 12 mesi. Puoi dare in permuta la tua auto e, se vuoi, pagare a rate."],
+  "Mercedes-Benz"),
+ ("audi-usata-su-richiesta", "Audi", "Audi usata su richiesta", "Audi usata su richiesta, qualsiasi modello | Nico Automotive",
+  lambda c: c["make"] == "Audi",
+  ["A1", "A3 Sportback", "A3 Sedan", "A4 berlina", "A4 Avant", "A5 Sportback", "A5 Coupé", "A6", "Q2", "Q3", "Q3 Sportback", "Q4 e-tron", "Q5", "Q7", "Q8", "TT", "modelli S e RS"],
+  ["Cerchi un'Audi usata? Dalla A1 alla A6, dai SUV Q2, Q3 e Q5 fino alle sportive S e RS: dicci quale modello vuoi, con che motore, cambio e allestimento, e la cerchiamo noi in Italia e all'estero.",
+   "Su richiesta possiamo cercare anche le altre marche del gruppo Volkswagen, come Volkswagen, Seat, Cupra e Škoda. Ogni auto viene controllata prima della consegna e ha la garanzia di 12 mesi."],
+  "Audi"),
+ ("auto-elettriche-usate", "elettrica", "Auto elettriche usate su richiesta", "Auto elettriche usate su richiesta | Nico Automotive",
+  lambda c: c["fuel"].lower().startswith("elettric"),
+  ["Tesla Model 3", "Tesla Model Y", "Fiat 500e", "Volkswagen ID.3", "Volkswagen ID.4", "Renault Zoe", "Renault Mégane E-Tech", "Peugeot e-208", "Peugeot e-2008", "Hyundai Kona Electric", "Hyundai Ioniq 5", "Kia Niro EV", "Kia EV6", "MG4", "BMW i3", "BMW i4", "Audi Q4 e-tron", "Dacia Spring", "Smart #1"],
+  ["Vuoi passare all'elettrico con un'auto usata? Ti aiutiamo a scegliere quella giusta per come la usi: quanti chilometri fai, dove la ricarichi, se ti serve per la città o anche per i viaggi. Poi la cerchiamo noi, in Italia e all'estero.",
+   "Su un'auto elettrica usata conta soprattutto lo stato della batteria: prima di proportela verifichiamo la documentazione disponibile e l'autonomia reale. Ti spieghiamo con chiarezza pro, contro e costi, senza promesse."],
+  "auto elettrica"),
+]
+
+
+def request_page(slug, short, h1, title, test, models, paras, what, cars):
+    shown = [c for c in cars if test(c)]
+    path = slug + "/"
+    article = "una" if short != "elettrica" else "un'auto"
+    faq = [(f"Quanto tempo serve per trovare la {what} che cerco?", "Dipende da quanto è raro il modello e da quante caratteristiche indichi. Per i modelli più diffusi di solito bastano pochi giorni; ti aggiorniamo noi su WhatsApp appena troviamo una proposta adatta."),
+           ("La ricerca ha un costo o mi impegna?", "No. Ci dici cosa cerchi e ti mandiamo le proposte: decidi tu se e quando venire a vederle."),
+           ("L'auto avrà la garanzia?", "Sì, le auto che vendiamo sono controllate prima della consegna e coperte da garanzia di 12 mesi."),
+           ("Posso dare in permuta la mia auto?", "Sì. La valutazione è gratuita e il valore viene scalato dal prezzo dell'auto che scegli."),
+           ("Posso pagare a rate?", "Sì, possiamo proporti un finanziamento tramite istituti di credito partner, soggetto ad approvazione. Attenzione: prendere in prestito denaro costa denaro.")]
+    ld = [crumbs_ld([(h1, path)]),
+          {"@type": "Service", "name": h1, "serviceType": "Ricerca auto usate su richiesta", "areaServed": ["Puglia", "Basilicata"],
+           "provider": {"@id": SITE + "#dealer"}, "url": SITE + path},
+          {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    desc = (f"Cerchi {'una ' + what if short != 'elettrica' else 'un’auto elettrica'} usata? Nico Automotive la trova per te su richiesta, qualsiasi modello, in Italia e all'estero. "
+            "Garanzia 12 mesi, permuta e finanziamento. Santeramo in Colle (Bari).")
+    opts = "".join(f"<option>{esc(m)}</option>" for m in models)
+    pills = "".join(f'<li><a href="{wa("Ciao Nico, cerco " + ("una " if short != "elettrica" else "una ") + (short + " " if short != "elettrica" else "") + m + " usata. Potete aiutarmi?")}" target="_blank" rel="noopener">{esc(m)}</a></li>' for m in models)
+    out = head(title, desc, path, "img/s-showroom-auto.jpg", ld)
+    out += f"""  <div class="wrap">
+    {crumbs([(h1, "")])}
+    <section class="lp-head">
+      <span class="eyebrow">Auto su richiesta · Nico Automotive</span>
+      <h1>{esc(h1)}: <strong class="goldtext">la cerchiamo noi</strong></h1>
+      {''.join(f'<p>{esc(p)}</p>' for p in paras)}
+    </section>
+    <form class="req rq-page" id="rq" data-brand="{esc('' if short == 'elettrica' else short)}">
+      <div class="req-txt">
+        <span class="eyebrow">Richiesta senza impegno</span>
+        <h3>Dicci cosa cerchi, <strong class="goldtext">ti rispondiamo su WhatsApp</strong></h3>
+        <p>Indica il modello e, se vuoi, anno, chilometri e budget: ti mandiamo le proposte disponibili.</p>
+      </div>
+      <div class="req-fields">
+        <div><label for="rq-m">Modello</label><input id="rq-m" list="rq-ml" placeholder="Es. {esc(models[0])}" autocomplete="off" required><datalist id="rq-ml">{opts}</datalist></div>
+        <div><label for="rq-y">Anno minimo</label><select id="rq-y"><option value="">Indifferente</option>{''.join(f'<option>{y}</option>' for y in range(2024, 2013, -1))}</select></div>
+        <div><label for="rq-b">Budget massimo</label><select id="rq-b"><option value="">Indifferente</option><option>10.000 €</option><option>15.000 €</option><option>20.000 €</option><option>25.000 €</option><option>30.000 €</option><option>40.000 €</option><option>oltre 40.000 €</option></select></div>
+        <div><label for="rq-k">Km massimi</label><select id="rq-k"><option value="">Indifferente</option><option>50.000 km</option><option>100.000 km</option><option>150.000 km</option></select></div>
+        <div class="req-go"><button class="btn wa" type="submit">Invia la richiesta su WhatsApp</button><a class="btn" href="tel:{TEL}">oppure chiama</a></div>
+      </div>
+    </form>
+    <section class="vdp-sec">
+      <h2>Modelli che <strong class="goldtext">cerchiamo per te</strong></h2>
+      <p>Tocca un modello per chiederlo subito su WhatsApp. Non vedi quello che vuoi? Scrivilo nel modulo qui sopra.</p>
+      <ul class="opts rq-models">{pills}</ul>
+    </section>
+    <section class="vdp-sec">
+      <h2>Come <strong class="goldtext">funziona</strong></h2>
+      <ol class="steps">
+        <li><b>Ci dici cosa cerchi.</b> Modello, motore, anno, chilometri, colore, budget: più dettagli ci dai, più la proposta sarà precisa.</li>
+        <li><b>Cerchiamo l'auto.</b> Selezioniamo le proposte tra i canali dei professionisti, in Italia e all'estero, e controlliamo storia e condizioni.</li>
+        <li><b>Ti mandiamo le proposte.</b> Foto, dati e prezzo su WhatsApp. Decidi tu, senza impegno.</li>
+        <li><b>Te la consegniamo.</b> Controllata, con garanzia di 12 mesi e passaggio di proprietà gestito da noi. Puoi dare la tua auto in permuta.</li>
+      </ol>
+    </section>
+    {'<section class="vdp-sec"><h2>Già <strong class="goldtext">in salone</strong></h2><div class="grid">' + ''.join(card(c) for c in shown) + '</div></section>' if shown else ''}
+    {PERKS}
+    <section class="vdp-sec">
+      <h2>Domande <strong class="goldtext">frequenti</strong></h2>
+      <div class="faq">{''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</div>
+    </section>
+  </div>
+<script>
+document.getElementById("rq").addEventListener("submit",function(e){{e.preventDefault();
+var f=this,m=document.getElementById("rq-m").value.trim(),y=document.getElementById("rq-y").value,b=document.getElementById("rq-b").value,k=document.getElementById("rq-k").value,br=f.dataset.brand;
+if(!m){{document.getElementById("rq-m").focus();return;}}
+var t="Ciao Nico, cerco "+(br?"una "+br+" "+m:"un'auto elettrica: "+m)+" usata";
+if(y)t+=", dal "+y+" in poi";if(k)t+=", massimo "+k;if(b)t+=", budget "+(b.indexOf("oltre")===0?b:"fino a "+b);
+window.open("https://wa.me/{WA_NUM}?text="+encodeURIComponent(t+". Potete aiutarmi?"),"_blank","noopener");}});
+</script>
+"""
+    return path, out + foot(cars)
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
@@ -405,6 +507,12 @@ main.page{padding-top:18px}
 .lp-head .actions{margin-top:20px}
 section.zones{padding:44px 0;margin-top:44px}
 .legal-sec{padding:26px 0 0}
+.rq-page{margin-top:26px}
+.rq-models a{color:var(--white);text-decoration:none}
+.rq-models li:hover{border-color:var(--gold)}
+.steps{margin:0;padding-left:22px;color:#c9cbce;max-width:70ch}
+.steps li{margin:0 0 12px;padding-left:4px}
+.steps b{color:var(--white)}
 .legal-sec h2{font-size:22px!important;font-weight:600!important}
 .legal-sec a{color:var(--gold)}
 .lk-h{font-size:clamp(22px,3vw,30px)!important}
@@ -493,6 +601,10 @@ fs.writeFileSync('index.html',r.index);fs.writeFileSync('llms.txt',r.llms);fs.wr
         shutil.rmtree(d, ignore_errors=True)
     os.makedirs("data", exist_ok=True)
     json.dump(sorted(made), open("data/brand_pages.json", "w"))
+    for r in REQUEST:
+        rpath, rhtml = request_page(*r, cars)
+        write(rpath + "index.html", rhtml)
+        urls.append(rpath)
     urls += [f"auto/{c['slug']}/" for c in cars]
     for slug in LEGAL:
         write(slug + "/index.html", legal_page(slug, cars))
