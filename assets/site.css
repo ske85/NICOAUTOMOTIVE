@@ -146,6 +146,10 @@ section.salone{padding:72px 0}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .mosaic figcaption{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(13,14,16,.75)}
 .mf{grid-column:1/-1;grid-row:span 3}
+.sal-prev a{display:block;width:100%;height:100%}
+.sal-more{margin:22px 0 0;text-align:center}
+@media (max-width:760px){.sal-prev{grid-auto-rows:120px}.sal-prev figure{grid-column:span 1!important;grid-row:span 1!important}.sal-prev figure.m1{grid-column:span 2!important;grid-row:span 2!important}.sal-prev figure:nth-child(4){display:none}.sal-prev figure:nth-child(2){grid-column:span 1!important}}
+
 .m1{grid-column:span 4;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}
 .mw{grid-column:span 3;grid-row:span 2}
 .mh{grid-column:span 3;grid-row:span 2}
