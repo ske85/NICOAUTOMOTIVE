@@ -387,7 +387,7 @@ REQUEST = [
   "Audi"),
  ("auto-elettriche-usate", "elettrica", "Auto elettriche usate su richiesta", "Auto elettriche usate su richiesta | Nico Automotive",
   lambda c: c["fuel"].lower().startswith("elettric"),
-  ["Tesla Model 3", "Tesla Model Y", "Fiat 500e", "Volkswagen ID.3", "Volkswagen ID.4", "Renault Zoe", "Renault Mégane E-Tech", "Peugeot e-208", "Peugeot e-2008", "Hyundai Kona Electric", "Hyundai Ioniq 5", "Kia Niro EV", "Kia EV6", "MG4", "BMW i3", "BMW i4", "Audi Q4 e-tron", "Dacia Spring", "Smart #1"],
+  ["Tesla Model 3", "Tesla Model Y", "Fiat 500e", "Volkswagen ID.3", "Volkswagen ID.4", "Renault Zoe", "Renault Mégane E-Tech", "Peugeot e-208", "Peugeot e-2008", "Hyundai Kona Electric", "Hyundai Ioniq 5", "Kia Niro EV", "Kia EV6", "MG4", "BMW i3", "BMW i4", "Audi Q4 e-tron", "Dacia Spring", "Smart #1", "Lynk & Co 02"],
   ["Vuoi passare all'elettrico con un'auto usata? Ti aiutiamo a scegliere quella giusta per come la usi: quanti chilometri fai, dove la ricarichi, se ti serve per la città o anche per i viaggi. Poi la cerchiamo noi, in Italia e all'estero.",
    "Su un'auto elettrica usata conta soprattutto lo stato della batteria: prima di proportela verifichiamo la documentazione disponibile e l'autonomia reale. Ti spieghiamo con chiarezza pro, contro e costi, senza promesse."],
   "auto elettrica"),
