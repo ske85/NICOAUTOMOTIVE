@@ -170,11 +170,12 @@ section.salone{padding:72px 0}
 .mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:var(--panel)}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .mosaic figcaption{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(13,14,16,.75)}
+.mf{grid-column:1/-1;grid-row:span 3}
 .m1{grid-column:span 4;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}
 .mw{grid-column:span 3;grid-row:span 2}
 .mh{grid-column:span 3;grid-row:span 2}
 .m1 img{object-position:center 12%}
-@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.m1{grid-column:span 2}.m2{grid-column:span 1;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}.mw{grid-column:span 2;grid-row:span 2}.mh{grid-column:span 1;grid-row:span 2}}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.mf{grid-row:span 2}.m1{grid-column:span 2}.m2{grid-column:span 1;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}.mw{grid-column:span 2;grid-row:span 2}.mh{grid-column:span 1;grid-row:span 2}}
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
 .perks div{background:var(--panel);padding:20px}
 .perks h3{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 6px;color:var(--gold)}
@@ -278,7 +279,7 @@ footer img{width:34px;border-radius:50%}
     </a>
     <nav>
       <a class="nl" href="#auto">Auto in vendita</a>
-      <a class="nl" href="#salone">Il salone</a>
+      <a class="nl" href="/il-salone/">Il salone</a>
       <a class="nl" href="#chi-siamo">Chi siamo</a>
       <a class="nl" href="#contatti">Contatti</a>
       <a class="btn solid" href="tel:+393392651438">339 265 1438</a>
@@ -591,32 +592,6 @@ footer img{width:34px;border-radius:50%}
 </div>
   </section>
 
-  <section class="salone" id="salone">
-    <div class="wrap">
-      <div class="lead">
-        <div><span class="eyebrow">Il salone</span><h2 class="sec-head" style="display:block;margin:0"><span style="font-family:var(--display);font-weight:300;font-size:clamp(28px,4vw,40px)">Vieni a <strong class="goldtext" style="font-weight:700">trovarci</strong></span></h2></div>
-        <p>Showroom al coperto, uffici di direzione, area esterna con salottino e parcheggio, a due passi dalla zona PIP di Santeramo. Prenditi un caffè, guarda le auto con calma e prova quella che ti piace.</p>
-      </div>
-      <div class="mosaic">
-        <figure class="m1"><img src="img/s-facciata.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Facciata del salone Nico Automotive con l'insegna e la vetrata d'ingresso"><figcaption>Esterno showroom</figcaption></figure>
-        <figure class="m2"><img src="img/s-insegna.jpg" width="720" height="960" loading="lazy" decoding="async" alt="Insegna Nico Automotive sul muro in pietra all'ingresso"><figcaption>L'ingresso</figcaption></figure>
-        <figure class="mw"><img src="img/s-reception.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Accoglienza con bancone bianco, poltroncine e il logo Nico Automotive sulla parete in 3D"><figcaption>Accoglienza</figcaption></figure>
-        <figure class="mw"><img src="img/s-interni.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Sala espositiva con quadro panoramico di una strada di montagna e rivestimenti in 3D"><figcaption>Sala espositiva</figcaption></figure>
-        <figure class="mh"><img src="img/s-esterno.jpg" width="960" height="720" loading="lazy" decoding="async" style="object-position:55% center" alt="Area esterna con salottino bianco su prato sintetico accanto all'insegna"><figcaption>Accoglienza esterna</figcaption></figure>
-        <figure class="mh"><img src="img/s-logo.jpg" width="960" height="720" loading="lazy" decoding="async" style="object-position:center 25%" alt="Interni del salone: parete con il logo Nico Automotive, rivestimenti in 3D e inserti verdi"><figcaption>Interni</figcaption></figure>
-        <figure class="mw"><img src="img/s-direzione-1.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Ufficio di direzione Nico Automotive con scrivania, parete in 3D illuminata e logo"><figcaption>Direzione</figcaption></figure>
-        <figure class="mw"><img src="img/s-direzione-2.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Ufficio di direzione Nico Automotive a Santeramo in Colle, con parete in pietra e postazione di lavoro"><figcaption>Ufficio</figcaption></figure>
-      </div>
-      <div class="perks">
-        <div><h3>Auto su richiesta</h3><p>Cerchi un modello preciso? Lo troviamo per te in Italia e all'estero.</p></div>
-        <div><h3>Ibride ed elettriche</h3><p>Ti spieghiamo pro, contro e costi reali prima di scegliere.</p></div>
-        <div><h3>Permuta</h3><p>Porta la tua auto: la valutiamo e la scaliamo dal prezzo.</p></div>
-        <div><h3>Prova su strada</h3><p>Chiamaci o scrivici su WhatsApp e fissiamo l'appuntamento.</p></div>
-        <div><h3>Garanzia 12 mesi</h3><p>Auto usate garantite, controllate e in pronta consegna.</p></div>
-        <div><h3>Finanziamenti</h3><p>Pagamento a rate tramite istituti di credito partner, soggetto ad approvazione.</p><p class="pnote">Attenzione: prendere in prestito denaro costa denaro.</p></div>
-      </div>
-    </div>
-  </section>
 
   <section class="seo" id="chi-siamo">
     <div class="wrap">
@@ -625,9 +600,9 @@ footer img{width:34px;border-radius:50%}
           <span class="eyebrow">Chi siamo</span>
           <h2>Concessionaria di <strong class="goldtext">auto usate</strong> a Santeramo in Colle</h2>
           <p>Nico Automotive è un salone di auto usate a Santeramo in Colle, in provincia di Bari. Ogni auto la scegliamo e la controlliamo noi prima di metterla in vendita, e la consegniamo con <strong>garanzia di 12 mesi</strong>. Con te parla direttamente chi l'auto l'ha scelta: puoi vederla con calma, provarla su strada e chiedere tutto quello che vuoi sapere.</p>
-          <p>In salone trovi citycar per la città, <a href="/suv-usati/">SUV</a> e station wagon per la famiglia, <a href="/auto-usate-cambio-automatico/">auto con cambio automatico</a>, diesel, benzina e <a href="/auto-ibride-usate/">ibride</a>, di molte marche e per ogni budget, anche <a href="/auto-usate-sotto-10000-euro/">sotto i 10.000 euro</a>. Ritiriamo la tua auto in permuta e, se preferisci pagare a rate, ti proponiamo un finanziamento tramite istituti di credito partner, soggetto ad approvazione.</p>
+          <p>In salone trovi citycar per la città, <a href="/suv-usati/">SUV</a> e station wagon per la famiglia, <a href="/auto-usate-cambio-automatico/">auto con cambio automatico</a>, diesel, benzina e <a href="/auto-ibride-usate/">ibride</a>, di molte marche e per ogni budget, anche <a href="/auto-usate-sotto-10000-euro/">sotto i 10.000 euro</a>. Ritiriamo la tua auto in permuta e, se preferisci pagare a rate, ti proponiamo un finanziamento tramite istituti di credito partner, soggetto ad approvazione. Attenzione: prendere in prestito denaro costa denaro.</p>
           <p><strong>Non trovi l'auto che cerchi? La cerchiamo noi.</strong> Su richiesta troviamo automobili, furgoni e veicoli commerciali di qualsiasi marca e modello, in Italia e all'estero: Volkswagen Golf, Polo e Tiguan, Fiat 500 e Panda, Audi A3 e A4, BMW Serie 1 e Serie 3, Mercedes Classe A e GLA, Toyota Yaris, Jeep, Range Rover e molte altre. Abbiamo anche diverse <strong>Volkswagen Golf in arrivo</strong>, non ancora pubblicate: chiamaci per saperne di più.</p>
-          <p>Vengono da noi clienti da tutta la Murgia, dalla provincia di Bari e dalla Basilicata: <a href="/auto-usate-altamura/">Altamura</a>, <a href="/auto-usate-gioia-del-colle/">Gioia del Colle</a>, <a href="/auto-usate-acquaviva-delle-fonti/">Acquaviva delle Fonti</a>, <a href="/auto-usate-cassano-delle-murge/">Cassano delle Murge</a>, <a href="/auto-usate-gravina-in-puglia/">Gravina</a>, <a href="/auto-usate-laterza/">Laterza</a>, <a href="/auto-usate-matera/">Matera</a> e <a href="/auto-usate-bari/">Bari</a>. Siamo <strong>Partner Ufficiale Subito Motori 2026</strong> e ci occupiamo anche di import ed export di auto. Online ci trovi come Nico Automotive, Nico Auto o NicoAutomotive.</p>
+          <p>Vengono da noi clienti da tutta la Murgia, dalla provincia di Bari e dalla Basilicata: <a href="/auto-usate-altamura/">Altamura</a>, <a href="/auto-usate-gioia-del-colle/">Gioia del Colle</a>, <a href="/auto-usate-acquaviva-delle-fonti/">Acquaviva delle Fonti</a>, <a href="/auto-usate-cassano-delle-murge/">Cassano delle Murge</a>, <a href="/auto-usate-gravina-in-puglia/">Gravina</a>, <a href="/auto-usate-laterza/">Laterza</a>, <a href="/auto-usate-matera/">Matera</a> e <a href="/auto-usate-bari/">Bari</a>. Siamo <strong>Partner Ufficiale Subito Motori 2026</strong> e ci occupiamo anche di import ed export di auto. Online ci trovi come Nico Automotive, Nico Auto o NicoAutomotive. <a href="/il-salone/">Guarda le foto del salone</a>.</p>
         </div>
         <div>
           <span class="eyebrow">Domande frequenti</span>
@@ -691,7 +666,7 @@ footer img{width:34px;border-radius:50%}
       <span class="eyebrow">Dove siamo e cosa cerchi</span>
       <h2 class="lk-h">Auto usate in <strong class="goldtext">provincia di Bari</strong> e dintorni</h2>
       <p class="lk"><b>Per zona:</b> <a href="/auto-usate-bari/">Auto usate Bari</a> · <a href="/auto-usate-altamura/">Auto usate Altamura</a> · <a href="/auto-usate-matera/">Auto usate Matera</a> · <a href="/auto-usate-gioia-del-colle/">Auto usate Gioia del Colle</a> · <a href="/auto-usate-acquaviva-delle-fonti/">Auto usate Acquaviva delle Fonti</a> · <a href="/auto-usate-cassano-delle-murge/">Auto usate Cassano delle Murge</a> · <a href="/auto-usate-gravina-in-puglia/">Auto usate Gravina in Puglia</a> · <a href="/auto-usate-laterza/">Auto usate Laterza</a> · <a href="/auto-usate-sammichele-di-bari/">Auto usate Sammichele di Bari</a> · <a href="/auto-usate-casamassima/">Auto usate Casamassima</a> · <a href="/auto-usate-toritto/">Auto usate Toritto</a> · <a href="/auto-usate-grumo-appula/">Auto usate Grumo Appula</a> · <a href="/auto-usate-turi/">Auto usate Turi</a> · <a href="/auto-usate-putignano/">Auto usate Putignano</a> · <a href="/auto-usate-ginosa/">Auto usate Ginosa</a> · <a href="/auto-usate-montescaglioso/">Auto usate Montescaglioso</a></p>
-      <p class="lk"><b>Per esigenza:</b> <a href="/auto-usate-sotto-10000-euro/">Auto usate sotto i 10.000 euro</a> · <a href="/suv-usati/">SUV usati</a> · <a href="/auto-usate-cambio-automatico/">Auto usate con cambio automatico</a> · <a href="/auto-ibride-usate/">Auto ibride usate</a></p>
+      <p class="lk"><b>Per esigenza:</b> <a href="/auto-usate-sotto-10000-euro/">Auto usate sotto i 10.000 euro</a> · <a href="/suv-usati/">SUV usati</a> · <a href="/auto-usate-cambio-automatico/">Auto usate con cambio automatico</a> · <a href="/auto-ibride-usate/">Auto ibride usate</a> · <a href="/il-salone/">Foto del salone</a></p>
       <p class="lk"><b>Per marca:</b> <a href="/lancia-usate/">Lancia usate</a> · <a href="/smart-usate/">Smart usate</a> · <a href="/volkswagen-usate/">Volkswagen usate</a></p>
       <p class="lk"><b>Schede auto:</b> <a href="/auto/volkswagen-polo-1-2-tdi-5-porte-comfortline-2014/">Volkswagen Polo 2014</a> · <a href="/auto/ford-focus-sw-1-5-tdci-120-cv-start-stop-business-2015/">Ford Focus SW 2015</a> · <a href="/auto/smart-fortwo-cabrio-passion-2013/">Smart ForTwo Cabrio 2013</a> · <a href="/auto/citroen-c3-puretech-110-s-s-eat6-shine-2017/">Citroen C3 2017</a> · <a href="/auto/fiat-500l-1-3-multijet-85-cv-lounge-2016/">Fiat 500L 2016</a> · <a href="/auto/lancia-ypsilon-1-2-69-cv-5-porte-platinum-2016/">Lancia Ypsilon 2016</a> · <a href="/auto/smart-forfour-70-1-0-passion-2016/">Smart ForFour 2016</a> · <a href="/auto/lancia-ypsilon-hybrid-1-0-firefly-5-porte-s-s-alberta-ferretti-2022/">Lancia Ypsilon Hybrid 2022</a> · <a href="/auto/kia-sportage-1-7-crdi-vgt-2wd-class-2015/">Kia Sportage 2015</a> · <a href="/auto/renault-scenic-dci-160-cv-edc-energy-bose-2018/">Renault Scénic 2018</a> · <a href="/auto/jaguar-f-pace-2-0-d-180-cv-awd-aut-chequered-flag-2019/">Jaguar F-Pace 2019</a> · <a href="/auto/volkswagen-passat-alltrack-2-0-tdi-190-cv-4motion-dsg-bmt-2016/">Volkswagen Passat Alltrack 2016</a> · <a href="/auto/jeep-renegade-1-6-mjt-130-cv-limited-2021/">Jeep Renegade 2021</a> · <a href="/auto/mini-shelby-mini-2-0-cooper-s-5-porte-2014/">Mini Shelby 2014</a> · <a href="/auto/hyundai-tucson-1-6-phev-4wd-aut-n-line-2023/">Hyundai Tucson 2023</a> · <a href="/auto/porsche-macan-3-0-s-diesel-2015/">Porsche Macan 2015</a> · <a href="/auto/land-rover-range-rover-sport-3-0-sdv6-249-cv-hse-2021/">Land Rover Range Rover Sport 2021</a></p>
     <!--/LINKS--></div></section>

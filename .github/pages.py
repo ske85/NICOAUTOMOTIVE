@@ -127,7 +127,7 @@ def head(title, desc, path, image, ld):
     </a>
     <nav>
       <a class="nl" href="/#auto">Auto in vendita</a>
-      <a class="nl" href="/#salone">Il salone</a>
+      <a class="nl" href="/il-salone/">Il salone</a>
       <a class="nl" href="/#contatti">Contatti</a>
       <a class="btn solid" href="tel:{TEL}">{TEL_TXT}</a>
     </nav>
@@ -156,7 +156,7 @@ def links_block(cars):
       <span class="eyebrow">Dove siamo e cosa cerchi</span>
       <h2 class="lk-h">Auto usate in <strong class="goldtext">provincia di Bari</strong> e dintorni</h2>
       <p class="lk"><b>Per zona:</b> {z}</p>
-      <p class="lk"><b>Per esigenza:</b> {n}</p>
+      <p class="lk"><b>Per esigenza:</b> {n} · <a href="/il-salone/">Foto del salone</a></p>
       {f'<p class="lk"><b>Per marca:</b> {b}</p>' if b else ''}
       <p class="lk"><b>Schede auto:</b> {a}</p>
     """
@@ -436,7 +436,7 @@ fs.writeFileSync('index.html',r.index);fs.writeFileSync('llms.txt',r.llms);fs.wr
     extra = json.load(open("data/extra.json", encoding="utf-8")) if os.path.exists("data/extra.json") else {}
 
     css = re.search(r"<style>(.*?)</style>", index, re.S).group(1)
-    write("assets/site.css", css.strip() + "\n" + EXTRA_CSS)
+    write("assets/site.css", css.strip().replace("url(img/", "url(/img/") + "\n" + EXTRA_CSS)
 
     for c in cars:
         write(f"auto/{c['slug']}/index.html", car_page(c, extra.get(c.get("mg", ""), {}), cars))
@@ -496,6 +496,15 @@ fs.writeFileSync('index.html',r.index);fs.writeFileSync('llms.txt',r.llms);fs.wr
     urls += [f"auto/{c['slug']}/" for c in cars]
     for slug in LEGAL:
         write(slug + "/index.html", legal_page(slug, cars))
+    sal = open(".github/salone.html", encoding="utf-8").read()
+    out = head("Il salone: foto dello showroom a Santeramo in Colle | Nico Automotive",
+               "Le foto del salone Nico Automotive a Santeramo in Colle (Bari): showroom al coperto con le auto in esposizione, accoglienza, uffici e area esterna. Vieni a trovarci.",
+               "il-salone/", "img/s-showroom-auto.jpg", [crumbs_ld([("Il salone", "il-salone/")])])
+    out += f"""  <div class="wrap">{crumbs([("Il salone", "")])}</div>\n{sal}
+  <div class="wrap"><div class="actions" style="margin:4px 0 30px"><a class="btn solid" href="/#auto">Guarda le {len(cars)} auto in vendita</a><a class="btn" href="{MAPS}" target="_blank" rel="noopener">Indicazioni stradali</a><a class="btn wa" href="{wa('Ciao Nico, vorrei passare in salone a vedere le auto.')}" target="_blank" rel="noopener">Fissa un appuntamento</a></div></div>
+"""
+    write("il-salone/index.html", out + foot(cars))
+    urls.append("il-salone/")
     urls += [slug + "/" for slug in LEGAL]
 
     # home: blocco di link interni

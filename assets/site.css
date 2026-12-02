@@ -133,7 +133,7 @@ section.stock{padding:56px 0 24px}
 @media (max-width:640px){.partner{grid-template-columns:1fr;gap:0}.partner img{aspect-ratio:4/3}.partner .txt{padding:18px 20px 22px}}
 
 /* Logo sulle foto ritagliate */
-.mosaic figure::after,.partner .ph::after{content:"";position:absolute;inset:0;background:url(img/logo-wm.png) center/auto 55% no-repeat;opacity:.22;pointer-events:none}
+.mosaic figure::after,.partner .ph::after{content:"";position:absolute;inset:0;background:url(/img/logo-wm.png) center/auto 55% no-repeat;opacity:.22;pointer-events:none}
 .partner .ph{position:relative;height:100%}
 @media (max-width:760px){.mosaic figure figcaption{bottom:auto;top:10px}}
 /* Salone */
@@ -145,11 +145,12 @@ section.salone{padding:72px 0}
 .mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:var(--panel)}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .mosaic figcaption{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(13,14,16,.75)}
+.mf{grid-column:1/-1;grid-row:span 3}
 .m1{grid-column:span 4;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}
 .mw{grid-column:span 3;grid-row:span 2}
 .mh{grid-column:span 3;grid-row:span 2}
 .m1 img{object-position:center 12%}
-@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.m1{grid-column:span 2}.m2{grid-column:span 1;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}.mw{grid-column:span 2;grid-row:span 2}.mh{grid-column:span 1;grid-row:span 2}}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.mf{grid-row:span 2}.m1{grid-column:span 2}.m2{grid-column:span 1;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}.mw{grid-column:span 2;grid-row:span 2}.mh{grid-column:span 1;grid-row:span 2}}
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
 .perks div{background:var(--panel);padding:20px}
 .perks h3{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 6px;color:var(--gold)}
