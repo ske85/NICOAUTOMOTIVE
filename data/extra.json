@@ -300,7 +300,7 @@
  },
  "21600631": {
   "cc": 1998,
-  "desc": "Mini  Cooper S 5 porte john cooper works\nChiusura centralizzata\nFendinebbia\nPretensionatore cinture\nChiave con transponder\nImmobilizzatore\nAppoggiatesta posteriori\nClimatizzatore\nCorrettore assetto fari\nVetri elettrici anteriori\nVolante regolabile\nTetto panoramico\nInterni in pelle\nIndicatore temperatura esterna\nRetrovisori elettrici\nServosterzo\nTergilunotto\nVernice speciale\nVetri elettrici posteriori\nHead-up display\nAutoradio\nBluetooth\nComputer di bordo\nCambio manuale\nCerchi in lega\nSedile posteriore sdoppiato  \nVETTURA IN OTTIME CONDIZIONI GENERALI CON CARROZZERIA, TAPPEZZERIA, INTERNI E MECCANICA IMPECCABILI. KM CERTIFICATI.\nTUTTE LE NOSTRE AUTO AL MOMENTO DELLA CONSEGNA VENGONO SOTTOPOSTE A NUMEROSI CONTROLLI E VENGONO  COMPLETAMENTE IGIENIZZATE.\nL'IMPORTO E' TOTALMENTE FINANZIABILE ANCHE CON COMODISSIME RATE E SENZA ALCUN ANTICIPO.\nPOSSIBILITA' DI CONSEGNA DELL'AUTO A DOMICILIO, RITIRO AUTO SU RICHIESTA.\nSITO WEB: nicoautomotive.com\nSANTERAMO IN COLLE (BA)\nGARANZIA 12 MESI\nAUTO PRONTA CONSEGNA\nSI RICEVE SU APPUNTAMENTO \nPER INFO: 3392651438 NICO",
+  "desc": "Mini  Cooper S 5 porte john cooper worksChiusura centralizzataFendinebbiaPretensionatore cintureChiave con transponderImmobilizzatoreAppoggiatesta posterioriClimatizzatoreCorrettore assetto fariVetri elettrici anterioriVolante regolabileTetto panoramicoInterni in pelleIndicatore temperatura esternaRetrovisori elettriciServosterzoTergilunottoVernice specialeVetri elettrici posterioriHead-up displayAutoradioBluetoothComputer di bordoCambio automatico Cerchi in legaSedile posteriore sdoppiato  VETTURA IN OTTIME CONDIZIONI GENERALI CON CARROZZERIA, TAPPEZZERIA, INTERNI E MECCANICA IMPECCABILI. KM CERTIFICATI.TUTTE LE NOSTRE AUTO AL MOMENTO DELLA CONSEGNA VENGONO SOTTOPOSTE A NUMEROSI CONTROLLI E VENGONO  COMPLETAMENTE IGIENIZZATE.L'IMPORTO E' TOTALMENTE FINANZIABILE ANCHE CON COMODISSIME RATE E SENZA ALCUN ANTICIPO.POSSIBILITA' DI CONSEGNA DELL'AUTO A DOMICILIO, RITIRO AUTO SU RICHIESTA.SITO WEB: nicoautomotive.comSANTERAMO IN COLLE (BA)GARANZIA 12 MESIAUTO PRONTA CONSEGNASI RICEVE SU APPUNTAMENTO PER INFO: 3392651438 NICO",
   "doors": "4 o 5",
   "kw": 141,
   "opts": [
@@ -530,5 +530,43 @@
   ],
   "seats": 5,
   "trans": "Anteriore"
+ },
+ "21672394": {
+  "cc": 1997,
+  "desc": "Ford Kuga 2.0 TDCi  4WD Titanium \nABS\nAirbag laterali\nChiusura centralizzata\nFendinebbia\nPretensionatore cinture\nAirbag per la testa\nChiave con transponder\nImmobilizzatore\nAppoggiatesta posteriori\nCorrettore assetto fari\nVolante regolabile\nInterni in materiale pregiato\nTetto panoramico\nControllo automatico velocità\nIndicatore temperatura esterna\nRetrovisori elettrici\nSedile guida regolabile in altezza\nServosterzo\nTergilunotto\nSensore pioggia\nComputer di bordo\nCambio manuale\nFiltro anti particolato\nCerchi in lega\nSedile posteriore sdoppiato  \nVETTURA IN OTTIME CONDIZIONI GENERALI CON CARROZZERIA, TAPPEZZERIA, INTERNI E MECCANICA IMPECCABILI. KM CERTIFICATI.\nTUTTE LE NOSTRE AUTO AL MOMENTO DELLA CONSEGNA VENGONO SOTTOPOSTE A NUMEROSI CONTROLLI E VENGONO  COMPLETAMENTE IGIENIZZATE.\nL'IMPORTO E' TOTALMENTE FINANZIABILE ANCHE CON COMODISSIME RATE E SENZA ALCUN ANTICIPO.\nPOSSIBILITA' DI CONSEGNA DELL'AUTO A DOMICILIO, RITIRO AUTO SU RICHIESTA.\nSITO WEB: nicoautomotive.com\nSANTERAMO IN COLLE (BA)\nGARANZIA 12 MESI\nAUTO PRONTA CONSEGNA\nSI RICEVE SU APPUNTAMENTO \nPER INFO: 3392651438 NICO",
+  "doors": "4 o 5",
+  "kw": 100,
+  "opts": [
+   "ABS",
+   "Airbag laterale",
+   "Chiusura centralizzata",
+   "Fendinebbia",
+   "Pretensionatore cinture",
+   "Airbag testa",
+   "Chiave con transponder",
+   "Immobilizzatore",
+   "Appoggiatesta posteriori",
+   "Correttore assetto fari",
+   "Volante regolabile",
+   "Interni in materiale pregiato",
+   "Sensore di luce",
+   "Tetto panorama",
+   "Volante in pelle",
+   "Interni in pelle",
+   "Cruise Control",
+   "Indicatore temperatura esterna",
+   "Specchietti laterali elettrici",
+   "Sedile guida regolabile in altezza",
+   "Servosterzo",
+   "Tergilunotto",
+   "Sensore di pioggia",
+   "Computer di bordo",
+   "Cambio manuale",
+   "Filtro anti particolato",
+   "Cerchi in lega",
+   "Sedile posteriore sdoppiato"
+  ],
+  "seats": 5,
+  "trans": "4x4"
  }
 }
