@@ -679,5 +679,40 @@
   ],
   "seats": 5,
   "trans": "Anteriore"
+ },
+ "21710981": {
+  "cc": 1896,
+  "desc": "NICO AUTOMOTIVE PROPONE IN ARRIVO Volkswagen Golf V 1.9 TDI Comfortline 105 CV, 5 porte, motore robusto ed economico, ideale per lavoro e lunghi viaggi.\nRevisione valida fino ad agosto 2027, due chiavi. Climatizzatore, cruise control, comandi al volante, cerchi in lega, fendinebbia, vetri e specchietti elettrici, chiusura centralizzata.\nPresto disponibile in salone a Santeramo in Colle (BA). Contattaci in privato per informazioni e per prenotare la visione. Garanzia, finanziamento e permuta valutabili.\nTUTTE LE NOSTRE AUTO AL MOMENTO DELLA CONSEGNA VENGONO SOTTOPOSTE A NUMEROSI CONTROLLI E VENGONO  COMPLETAMENTE IGIENIZZATE. KM CERTIFICATI.\nL'IMPORTO E' TOTALMENTE FINANZIABILE ANCHE CON COMODISSIME RATE E SENZA ALCUN ANTICIPO.\nPOSSIBILITA' DI CONSEGNA DELL'AUTO A DOMICILIO, RITIRO AUTO SU RICHIESTA.\nSITO WEB: nicoautomotive.com\nSANTERAMO IN COLLE (BA)\nGARANZIA 12 MESI\nAUTO IN PRONTA CONSEGNA\nSI RICEVE SU APPUNTAMENTO \nPER INFO: 3392651438 NICO \nABS\nAirbag laterali\nChiusura centralizzata\nPretensionatore cinture\nAirbag per la testa\nChiave con transponder\nControllo elettronico della stabilità\nImmobilizzatore\nControllo elettronico della trazione\nAppoggiatesta posteriori\nClimatizzatore\nCorrettore assetto fari\nVetri elettrici anteriori\nVolante regolabile\nControllo automatico velocità\nRetrovisori elettrici\nSedile guida regolabile in altezza\nServosterzo\nTergilunotto\nVetri elettrici posteriori\nAutoradio\nComputer di bordo\nCambio manuale\nCerchi in lega\nSedile posteriore sdoppiato",
+  "doors": "4 o 5",
+  "kw": 77,
+  "opts": [
+   "ABS",
+   "Airbag laterale",
+   "Chiusura centralizzata",
+   "Pretensionatore cinture",
+   "Airbag testa",
+   "Chiave con transponder",
+   "ESP",
+   "Immobilizzatore",
+   "Controllo automatico trazione",
+   "Appoggiatesta posteriori",
+   "Climatizzatore",
+   "Correttore assetto fari",
+   "Vetri elettrici anteriori",
+   "Volante regolabile",
+   "Cruise Control",
+   "Specchietti laterali elettrici",
+   "Sedile guida regolabile in altezza",
+   "Servosterzo",
+   "Tergilunotto",
+   "Alzacristalli elettrici",
+   "Autoradio",
+   "Computer di bordo",
+   "Cambio manuale",
+   "Cerchi in lega",
+   "Sedile posteriore sdoppiato"
+  ],
+  "seats": 5,
+  "trans": "Anteriore"
  }
 }
